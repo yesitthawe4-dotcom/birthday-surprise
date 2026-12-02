@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday to သဲတုန်း 🎂</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #f8f5ef;
+      --card-bg: #fcfaf6;
+      --gold-main: #c9a259;
+      --gold-light: #e5d1a8;
+      --gold-dark: #a67f38;
+      --text-dark: #4a3f35;
+      --text-muted: #7d6e60;
+      --btn-rose: #d9a7a0;
+      --btn-rose-hover: #c98f87;
+      --maroon-dark: #5c1d24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#e6dec8 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Page Transitions */
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      position: relative;
+      z-index: 10;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* --- MUSIC BUTTON --- */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid var(--gold-main);
+      box-shadow: 0 4px 12px rgba(166, 127, 56, 0.15);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-btn.playing {
+      animation: spinSlow 4s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* --- FLOATING HEARTS BACKGROUND --- */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-heart-item {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0.45;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translateY(-105vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* --- SCREEN 1: PASSCODE --- */
+    .keypad-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 28px;
+      padding: 32px 24px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(166, 127, 56, 0.12);
+    }
+
+    .keypad-card h1 {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .pin-display {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .pin-box {
+      width: 48px;
+      height: 48px;
+      border: 1.5px solid var(--gold-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: #fff;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s;
+    }
+
+    .pin-box.filled {
+      border-color: var(--gold-main);
+      transform: scale(1.05);
+    }
+
+    .pin-heart {
+      color: #e8e2d5;
+      font-size: 18px;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      background: #fff;
+      border: 1.5px solid var(--gold-main);
+      border-radius: 14px;
+      height: 48px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--gold-light);
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .key-btn:hover {
+      background: #fdf9f0;
+    }
+
+    .key-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--gold-light);
+    }
+
+    .key-btn.action-btn {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Wrong Passcode Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(248, 245, 239, 0.75);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .error-modal {
+      background: #fff;
+      border: 1.5px solid var(--gold-light);
+      border-radius: 24px;
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 310px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .error-modal h2 {
+      font-size: 24px;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+
+    .error-emoji {
+      font-size: 42px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .error-modal p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* Buttons */
+    .primary-btn {
+      background: var(--btn-rose);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 36px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(217, 167, 160, 0.45);
+      transition: all 0.2s;
+    }
+
+    .primary-btn:hover {
+      background: var(--btn-rose-hover);
+      transform: translateY(-2px);
+    }
+
+    /* --- SCREEN 2: INTRO & TIMER --- */
+    .title-large {
+      font-size: 38px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .floating-heart {
+      width: 76px;
+      height: 76px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #e5dfd5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      margin: 0 auto 24px;
+      animation: floatHeart 2.5s ease-in-out infinite;
+      font-size: 34px;
+    }
+
+    @keyframes floatHeart {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-6px) scale(1.04);
+      }
+    }
+
+    .timer-box {
+      background: #fff;
+      border: 1px solid var(--gold-light);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .timer-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .timer-count {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-dark);
+    }
+
+    /* --- SCREEN 3: MAKE A WISH (CAKE) --- */
+    .cake-container {
+      position: relative;
+      width: 200px;
+      height: 180px;
+      margin: 10px auto 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .candle {
+      width: 12px;
+      height: 36px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 4px, #85b8cb 4px, #85b8cb 8px);
+      border-radius: 4px 4px 0 0;
+      position: relative;
+      z-index: 4;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .flame {
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 50% 80%, #fff7ad, #ffa500 60%, #ff4500);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: absolute;
+      top: -26px;
+      left: -2px;
+      box-shadow: 0 0 16px #ffb700, 0 0 30px #ff8800;
+      animation: flicker 0.15s infinite alternate;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .flame.blown-out {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+      pointer-events: none;
+    }
+
+    @keyframes flicker {
+      from {
+        transform: scale(1) rotate(-2deg);
+      }
+
+      to {
+        transform: scale(1.06) rotate(2deg);
+      }
+    }
+
+    .cake-tier {
+      background: linear-gradient(to right, #f3ebd3, #fdfaf0, #e8dcc0);
+      border: 1.5px solid #dccaa0;
+      border-radius: 10px 10px 4px 4px;
+      position: relative;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .tier-1 {
+      width: 80px;
+      height: 28px;
+      z-index: 3;
+    }
+
+    .tier-2 {
+      width: 124px;
+      height: 34px;
+      z-index: 2;
+      margin-top: -2px;
+    }
+
+    .tier-3 {
+      width: 170px;
+      height: 40px;
+      z-index: 1;
+      margin-top: -2px;
+    }
+
+    .pearl {
+      width: 5px;
+      height: 5px;
+      background: #c9a259;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+
+    .cake-plate {
+      width: 196px;
+      height: 10px;
+      background: #e2d7c1;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .wish-instruction {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      min-height: 24px;
+    }
+
+    /* --- SCREEN 4: HOLD THE HEART --- */
+    .hold-wrapper {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      margin: 10px auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-ring {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+      pointer-events: none;
+      /* မောက်စ်ကလစ်နှင့် ထိတွေ့မှုများကို အောက်ခံခလုတ်သို့ တိုက်ရိုက်ရောက်စေရန် */
+    }
+
+    .progress-ring circle {
+      fill: transparent;
+      stroke-width: 5;
+    }
+
+    .ring-bg {
+      stroke: #e8e0d0;
+    }
+
+    .ring-fill {
+      stroke: var(--gold-main);
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    .hold-heart-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #e6dfd3);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      font-size: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+      touch-action: none;
+    }
+
+    .hold-heart-btn:active,
+    .hold-heart-btn.pressing {
+      transform: scale(0.92);
+    }
+
+    /* --- SCREEN 5: GIFTS --- */
+    .gift-options {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .gift-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .gift-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .gift-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(166, 127, 56, 0.12);
+      font-size: 30px;
+    }
+
+    .gift-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    /* --- MODALS --- */
+    .gift-modal-card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 360px;
+      max-height: 85vh;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .close-modal-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f3efe6;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-header-title {
+      font-size: 24px;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .letter-scroll-box {
+      overflow-y: auto;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-dark);
+      padding-right: 8px;
+      margin-bottom: 20px;
+      max-height: 280px;
+    }
+
+    .letter-scroll-box::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .letter-scroll-box::-webkit-scrollbar-thumb {
+      background: var(--gold-light);
+      border-radius: 4px;
+    }
+
+    .memories-scroll-box {
+      overflow-y: auto;
+      max-height: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .memory-polaroid {
+      background: #fcfaf6;
+      border: 1px solid #ece4d5;
+      border-radius: 14px;
+      padding: 10px 10px 12px;
+    }
+
+    .memory-polaroid img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .memory-caption {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .reason-card {
+      background: #fcfaf6;
+      border: 1.5px dashed var(--gold-main);
+      border-radius: 16px;
+      padding: 22px 18px;
+      margin: 10px 0 18px;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
+    .maroon-btn {
+      background: var(--maroon-dark);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      width: 100%;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div class="bg-hearts" id="bg-hearts"></div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="https://github.com/yesitthawe4-dotcom/birthday-surprise/blob/main/mixkit-classical-vibes-2-682.mp3"
+      type="audio/mpeg">
+  </audio>
+  <button class="music-btn" id="music-toggle" onclick="toggleMusic()" title="Music Play/Pause">🎵</button>
+
+  <!-- ================= SCREEN 1: PASSCODE ================= -->
+  <div id="screen-passcode" class="screen active">
+    <div class="keypad-card">
+      <h1 class="serif">Enter Code</h1>
+      <p class="hint-text" id="hint-text">Hint: မွေးနေ့လေးရဲ့ လျှို့ဝှက်နံပါတ် (1234)</p>
+
+      <div class="pin-display">
+        <div class="pin-box"><span class="pin-heart">🤍</span></div>
+        <div class="pin-box"><span class="pin-heart">🤍</span></div>
+        <div class="pin-box"><span class="pin-heart">🤍</span></div>
+        <div class="pin-box"><span class="pin-heart">🤍</span></div>
+      </div>
+
+      <div class="keypad-grid">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <button class="key-btn action-btn" onclick="clearPin()">CLR</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn action-btn" onclick="deletePin()">DEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRONG PASSCODE MODAL -->
+  <div id="wrong-modal" class="modal-overlay">
+    <div class="error-modal">
+      <h2 class="serif">Wrong Passcode!</h2>
+      <span class="error-emoji">🥺</span>
+      <p>ပြန်စဉ်းစားကြည့်ပါဦးနော် ရည်းစားလေးရေ...</p>
+      <button class="primary-btn" onclick="closeWrongModal()">Retry</button>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 2: INTRO ================= -->
+  <div id="screen-intro" class="screen">
+    <h1 class="serif title-large">Happy birthday</h1>
+    <p class="subtitle" id="intro-subtitle">ကိုကို့ရဲ့ အသည်းနှလုံးလေး 'သဲတုန်း' အတွက် မွေးနေ့လက်ဆောင်</p>
+
+    <div class="timer-box">
+      <div class="timer-title">အတူတူ ဖြတ်သန်းလာခဲ့တဲ့ အချိန်များ 🤍</div>
+      <div class="timer-count" id="relationship-timer">တွက်ချက်နေသည်...</div>
+    </div>
+
+    <div class="floating-heart">🤍</div>
+    <button class="primary-btn" onclick="goToScreen('screen-wish')">ဆက်ကြည့်မယ်</button>
+  </div>
+
+  <!-- ================= SCREEN 3: CAKE ================= -->
+  <div id="screen-wish" class="screen">
+    <h1 class="serif title-large" style="font-size: 34px;">Make a Wish</h1>
+    <p class="subtitle" id="wish-subtitle">
+      သဲတုန်းရေ မျက်စိလေးမှိတ်ပြီး ဆုတောင်းလိုက်ဦးနော်<br>
+      <strong style="letter-spacing: 0.5px;">HAPPY BIRTHDAY ပါ သဲတုန်းရေ</strong>
+    </p>
+
+    <div class="cake-container" onclick="blowCandle()">
+      <div class="candle">
+        <div class="flame" id="candle-flame"></div>
+      </div>
+      <div class="cake-tier tier-1"><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
+      </div>
+      <div class="cake-tier tier-2"><span class="pearl"></span><span class="pearl"></span><span
+          class="pearl"></span><span class="pearl"></span><span class="pearl"></span></div>
+      <div class="cake-tier tier-3"><span class="pearl"></span><span class="pearl"></span><span
+          class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span
+          class="pearl"></span></div>
+      <div class="cake-plate"></div>
+    </div>
+
+    <p class="wish-instruction" id="wish-status">ဖယောင်းတိုင်ကို နှိပ်ပြီး မီးမှုတ်ပါ</p>
+    <button class="primary-btn" id="wish-next-btn" style="display: none;"
+      onclick="goToScreen('screen-hold')">ဆက်ကြည့်မယ်</button>
+  </div>
+
+  <!-- ================= SCREEN 4: HOLD HEART ================= -->
+  <div id="screen-hold" class="screen">
+    <h1 class="title-large" style="font-size: 26px;">အသည်းပုံလေးကို ဖိကြည့်</h1>
+    <p class="subtitle">အသည်းပုံလေးကို လက်မလွှတ်ဘဲ ဆက်ဖိထားပေးပါ...</p>
+
+    <div class="hold-wrapper">
+      <svg class="progress-ring" width="136" height="136">
+        <circle class="ring-bg" cx="68" cy="68" r="60"></circle>
+        <circle class="ring-fill" id="ring-fill" cx="68" cy="68" r="60"></circle>
+      </svg>
+      <button class="hold-heart-btn" id="hold-btn">🤍</button>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 5: GIFTS ================= -->
+  <div id="screen-gifts" class="screen">
+    <h1 class="serif title-large">Gift for u</h1>
+    <p class="subtitle">သဲတုန်းအတွက် လက်ဆောင်လေးတွေ စီစဉ်ထားတယ်</p>
+
+    <div class="gift-options">
+      <div class="gift-item" onclick="openModal('letter-modal')">
+        <div class="gift-circle">🎁</div>
+        <span class="gift-label">Letter</span>
+      </div>
+      <div class="gift-item" onclick="openModal('memories-modal')">
+        <div class="gift-circle">📸</div>
+        <span class="gift-label">Memories</span>
+      </div>
+      <div class="gift-item" onclick="openModal('reasons-modal')">
+        <div class="gift-circle">💌</div>
+        <span class="gift-label">Reasons</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LETTER MODAL -->
+  <div id="letter-modal" class="modal-overlay">
+    <div class="gift-modal-card">
+      <button class="close-modal-btn" onclick="closeModal('letter-modal')">✕</button>
+      <h2 class="serif modal-header-title" id="letter-title">To my သဲတုန်း 🤍</h2>
+      <div class="letter-scroll-box" id="letter-content"></div>
+      <button class="maroon-btn" onclick="closeModal('letter-modal')">ပိတ်မည်</button>
+    </div>
+  </div>
+
+  <!-- MEMORIES MODAL -->
+  <div id="memories-modal" class="modal-overlay">
+    <div class="gift-modal-card">
+      <button class="close-modal-btn" onclick="closeModal('memories-modal')">✕</button>
+      <h2 class="serif modal-header-title" style="font-size: 22px;">အမှတ်တရ ဓာတ်ပုံများ</h2>
+      <div class="memories-scroll-box" id="memories-list"></div>
+      <button class="maroon-btn" onclick="closeModal('memories-modal')">ပိတ်မည်</button>
+    </div>
+  </div>
+
+  <!-- REASONS MODAL -->
+  <div id="reasons-modal" class="modal-overlay">
+    <div class="gift-modal-card" style="text-align: center;">
+      <button class="close-modal-btn" onclick="closeModal('reasons-modal')">✕</button>
+      <h2 class="serif modal-header-title" style="text-align: center;">Why I Love You</h2>
+      <div class="reason-card" id="reason-display">အောက်က ခလုတ်လေးကို နှိပ်ပြီး ဖတ်ကြည့်နော် 💕</div>
+      <button class="primary-btn" onclick="nextReason()" style="margin-bottom: 10px; width: 100%;">နောက်တစ်ခု ဖတ်မယ်
+        ✨</button>
+      <button class="maroon-btn" onclick="closeModal('reasons-modal')">ပိတ်မည်</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       🎨 စိတ်ကြိုက်ပြင်ဆင်ရန် နေရာ (CONFIG SETTINGS)
+       ===================================================================== */
+    const CONFIG = {
+      passcode: "1712", // လျှို့ဝှက်နံပါတ် ၄ လုံး
+      passcodeHint: "Hint: မွေးနေ့လေးရဲ့ လျှို့ဝှက်နံပါတ် (0410)",
+
+      // နှစ်ယောက်သား စတွဲခဲ့သည့် ရက်စွဲ (နှစ်-လ-ရက်)
+      anniversaryDate: "2023-03-27",
+
+      // ပေးစာ (Letter) စာသားများ
+      letterParagraphs: [
+        "Happy Birthday ပါ ကိုကို့ရဲ့ အသည်းနှလုံးလေး သဲတုန်းရေ...",
+        "ဒီနေ့မှာကျရောက်တဲ့ မွေးနေ့ရက်မြတ်လေးကစပြီး စိတ်ချမ်းသာ ကိုယ်ကျန်းမာပါစေ၊ အမြဲတမ်း ပျော်ရွှင်နေရပါစေ။",
+        "ရည်းစားလေးကိုပါ အမြဲတမ်း နားလည်ပေးပြီး ချစ်ပေးနေလို့ ကျေးဇူးပါနော်။ ထာဝရ အတူတူလက်တွဲသွားကြမယ် 🫶✨"
+      ],
+
+      // ချစ်ရတဲ့ အကြောင်းပြချက်များ
+      reasonsList: [
+        "သဲတုန်းရဲ့ ချစ်စရာကောင်းတဲ့ အပြုံးလေးတွေကို ကိုကို အမြဲနှစ်သက်လို့... 😊",
+        "သဲတုန်းက ကိုကို့ကို အစစအရာရာ ဂရုစိုက်ပေးပြီး နားလည်ပေးတတ်လို့... 🤍",
+        "နှစ်ယောက်သား အတူတူဖြတ်သန်းနေရတဲ့ အချိန်တိုင်းက အပျော်ရဆုံးနဲ့ အနွေးထွေးဆုံး ဖြစ်နေလို့... 🫶",
+        " 'ရည်းစားလေးရေ' လို့ ချွဲပြီးခေါ်လိုက်တိုင်း ရင်ထဲမှာ အရမ်းနွေးထွေးသွားရလို့... 🥺✨"
+      ],
+
+      // အမှတ်တရ ဓာတ်ပုံများ (ဖိုင်နာမည် သို့မဟုတ် Image Link ထည့်နိုင်သည်)
+      memories: [
+        {
+          image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80",
+          caption: "Happy Birthday my သဲတုန်း ✨"
+        },
+        {
+          image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80",
+          caption: "အတူတူရှိတဲ့ အမှတ်တရ နေ့ရက်လေးများ 🤍"
+        },
+        {
+          image: "https://i.postimg.cc/W1P1p1Hk/1000062571.jpg",
+          caption: "အတူတူရှိတဲ့ အမှတ်တရ နေ့ရက်လေးများ 🤍"
+        },
+        {
+          image: "https://i.postimg.cc/pVwF8xSX/1000062600.jpg",
+          caption: "အတူတူရှိလာမဲ့ အမှတ်တရ နေ့ရက်လေးများ 🤍"
+        },
+        {
+          image: "https://i.postimg.cc/tg4ZygsT/1000062596.jpg",
+          caption: "အတူတူရှိတဲ့ အမှတ်တရ နေ့ရက်လေးများ 🤍"
+        },
+        {
+          image: "https://i.postimg.cc/KjB4QkHq/1242-Copy.jpg",
+          caption: "ကိုကို့ရဲ့ ကြည့်မဝလေးပါ 🤍"
+        },
+        {
+          image: "https://i.postimg.cc/mrkDJ6qf/IMG-f178c634c8bc39dabc39bf4a6ab8b8d4-V.jpg",
+          caption: "သဲတုန်းလေး အာဘွား 🤍"
+        }
+
+      ]
+    };
+    /* ===================================================================== */
+
+    // Initialize Content
+    document.getElementById('hint-text').textContent = CONFIG.passcodeHint;
+
+    const letterContainer = document.getElementById('letter-content');
+    CONFIG.letterParagraphs.forEach(text => {
+      const p = document.createElement('p');
+      p.style.marginBottom = '12px';
+      p.textContent = text;
+      letterContainer.appendChild(p);
+    });
+
+    const memoriesContainer = document.getElementById('memories-list');
+    CONFIG.memories.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'memory-polaroid';
+      card.innerHTML = `
+      <img src="${item.image}" alt="Memory">
+      <div class="memory-caption">${item.caption}</div>
+    `;
+      memoriesContainer.appendChild(card);
+    });
+
+    // Passcode Logic
+    let currentPin = "";
+    const pinBoxes = document.querySelectorAll('.pin-box');
+    function updatePinDisplay() {
+      pinBoxes.forEach((box, index) => {
+        if (index < currentPin.length) {
+          box.textContent = currentPin[index];
+          box.classList.add('filled');
+        } else {
+          box.innerHTML = '<span class="pin-heart">🤍</span>';
+          box.classList.remove('filled');
+        }
+      });
+    }
+    function pressKey(num) {
+      if (currentPin.length < 4) {
+        currentPin += num;
+        updatePinDisplay();
+        if (currentPin.length === 4) setTimeout(checkPasscode, 200);
+      }
+    }
+    function deletePin() { currentPin = currentPin.slice(0, -1); updatePinDisplay(); }
+    function clearPin() { currentPin = ""; updatePinDisplay(); }
+    function checkPasscode() {
+      if (currentPin === CONFIG.passcode) {
+        goToScreen('screen-intro');
+        // Passcode မှန်တာနဲ့ သီချင်းစဖွင့်ရန် (ဆန္ဒရှိပါက ဖွင့်နိုင်သည်)
+      } else {
+        document.getElementById('wrong-modal').classList.add('show');
+      }
+    }
+    function closeWrongModal() { document.getElementById('wrong-modal').classList.remove('show'); clearPin(); }
+    function goToScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Background Music Logic
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    let isPlaying = false;
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.textContent = "🔇";
+      } else {
+        bgMusic.play();
+        musicBtn.classList.add('playing');
+        musicBtn.textContent = "🎵";
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // Relationship Timer Logic
+    function updateTimer() {
+      const start = new Date(CONFIG.anniversaryDate);
+      const now = new Date();
+      const diff = now - start;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      const timerEl = document.getElementById('relationship-timer');
+      if (timerEl) {
+        timerEl.textContent = `${days} ရက် ၊ ${hours} နာရီ ၊ ${mins} မိနစ် ၊ ${secs} စက္ကန့်`;
+      }
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // Candle Blow Logic
+    let candleBlown = false;
+    function blowCandle() {
+      if (candleBlown) return;
+      candleBlown = true;
+      document.getElementById('candle-flame').classList.add('blown-out');
+      const statusText = document.getElementById('wish-status');
+      statusText.innerHTML = "ဆုတောင်းလေးတွေ ပြည့်ဝပါစေ သဲတုန်းရေ ✨";
+      statusText.style.color = "#a67f38";
+      statusText.style.fontWeight = "600";
+      document.getElementById('wish-next-btn').style.display = "inline-block";
+      launchConfetti();
+    }
+
+    // Hold Heart Logic (Phone & Laptop Compatible)
+    const holdBtn = document.getElementById('hold-btn');
+    const ringFill = document.getElementById('ring-fill');
+    const circumference = 377;
+    let holdProgress = 0;
+    let holdInterval = null;
+    let completedHold = false;
+
+    function startHold(e) {
+      if (completedHold) return;
+      holdBtn.classList.add('pressing');
+      if (holdInterval) clearInterval(holdInterval);
+      holdInterval = setInterval(() => {
+        holdProgress += 2.5;
+        if (holdProgress >= 100) {
+          holdProgress = 100;
+          completedHold = true;
+          clearInterval(holdInterval);
+          updateRing(100);
+          setTimeout(() => goToScreen('screen-gifts'), 350);
+        } else {
+          updateRing(holdProgress);
+        }
+      }, 30);
+    }
+
+    function endHold() {
+      if (completedHold) return;
+      holdBtn.classList.remove('pressing');
+      clearInterval(holdInterval);
+      holdProgress = 0;
+      updateRing(0);
+    }
+
+    function updateRing(percent) {
+      const offset = circumference - (percent / 100) * circumference;
+      if (ringFill) ringFill.style.strokeDashoffset = offset;
+    }
+
+    if (holdBtn) {
+      holdBtn.addEventListener('mousedown', startHold);
+      holdBtn.addEventListener('touchstart', startHold);
+    }
+    window.addEventListener('mouseup', endHold);
+    window.addEventListener('touchend', endHold);
+
+    // Reasons Logic
+    let reasonIndex = 0;
+    function nextReason() {
+      const display = document.getElementById('reason-display');
+      display.textContent = CONFIG.reasonsList[reasonIndex];
+      reasonIndex = (reasonIndex + 1) % CONFIG.reasonsList.length;
+    }
+
+    // Modals
+    function openModal(id) { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    // Floating Hearts Generator
+    function createFloatingHeart() {
+      const container = document.getElementById('bg-hearts');
+      if (!container) return;
+      const heart = document.createElement('div');
+      heart.className = 'bg-heart-item';
+      const hearts = ['🤍', '💖', '✨', '🌸', '🫶'];
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    setInterval(createFloatingHeart, 800);
+
+    // Confetti
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = [];
+      const colors = ['#c9a259', '#d9a7a0', '#85b8cb', '#f2d06b', '#e07a5f'];
+      for (let i = 0; i < 80; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 8 + 4, h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 3 + 2, angle: Math.random() * 360
+        });
+      }
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.fillStyle = p.color;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+          p.y += p.speed; p.angle += 3;
+        });
+        frame++;
+        if (frame < 160) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+
+</html>
